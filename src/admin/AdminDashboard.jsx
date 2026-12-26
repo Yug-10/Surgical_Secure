@@ -212,7 +212,7 @@ function AdminDashboard() {
               </div>
 
               <Link
-                to="/admin/inquiries"
+                to="/admin/orders"
                 className="text-sm font-semibold text-blue-600 hover:text-blue-700"
               >
                 View all
