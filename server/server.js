@@ -181,13 +181,33 @@ app.use((error, req, res, next) => {
   });
 });
 
+
+
+
+
+const DB_HOST = (process.env.DB_HOST || "")
+  .trim()
+  .replace(/^["']|["']$/g, "");
+
+console.log("CLEAN DB_HOST:", JSON.stringify(DB_HOST));
+
+
+
+
+
+
+
+
+
+
+
 /* =========================================================
    TIDB TCP CONNECTION DIAGNOSTIC
 ========================================================= */
 console.log("DB_HOST VALUE:", JSON.stringify(process.env.DB_HOST));
 console.log("DB_PORT VALUE:", JSON.stringify(process.env.DB_PORT));
 const socket = net.createConnection({
-  host: process.env.DB_HOST,
+  host: DB_HOST,
   port: Number(process.env.DB_PORT || 4000),
 });
 
