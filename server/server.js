@@ -184,7 +184,8 @@ app.use((error, req, res, next) => {
 /* =========================================================
    TIDB TCP CONNECTION DIAGNOSTIC
 ========================================================= */
-
+console.log("DB_HOST VALUE:", JSON.stringify(process.env.DB_HOST));
+console.log("DB_PORT VALUE:", JSON.stringify(process.env.DB_PORT));
 const socket = net.createConnection({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT || 4000),
