@@ -260,12 +260,36 @@ app.use((error, req, res, next) => {
 
 // });
 
-dns.lookup(
-  "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
-  (err, address) => {
-    console.log("TiDB DNS TEST:", err || address);
-  }
-);
+
+
+let testCount = 0;
+
+const dnsTest = setInterval(() => {
+  testCount++;
+
+  dns.lookup(
+    "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
+    (err, address) => {
+      console.log(
+        `TiDB DNS TEST ${testCount}:`,
+        err ? err.code : address
+      );
+
+      if (testCount >= 5) {
+        clearInterval(dnsTest);
+      }
+    }
+  );
+}, 3000);
+
+
+
+// dns.lookup(
+//   "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
+//   (err, address) => {
+//     console.log("TiDB DNS TEST:", err || address);
+//   }
+// );
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on port ${PORT}`);
