@@ -15,6 +15,7 @@ import certificationRoutes from "./routes/certificationRoutes.js";
 import authMiddleware from "./middleware/authMiddleware.js";
 
 import pool from "./config/db.js";
+import dns from "node:dns";
 
 const app = express();
 
@@ -258,6 +259,13 @@ app.use((error, req, res, next) => {
 //   );
 
 // });
+
+dns.lookup(
+  "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
+  (err, address) => {
+    console.log("TiDB DNS TEST:", err || address);
+  }
+);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on port ${PORT}`);
