@@ -45,7 +45,7 @@ function AdminClients() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/clients/admin/all"
+        "https://surgical-secure.onrender.com/api/clients/admin/all"
       );
 
       const data = await response.json();
@@ -199,7 +199,7 @@ function AdminClients() {
       uploadData.append("logo", file);
 
       const response = await fetch(
-        "http://localhost:5000/api/clients/upload-logo",
+        "https://surgical-secure.onrender.com/api/clients/upload-logo",
         {
           method: "POST",
           headers: {
@@ -255,8 +255,8 @@ function AdminClients() {
       setMessage("");
 
       const url = editingClient
-        ? `http://localhost:5000/api/clients/admin/${editingClient.id}`
-        : "http://localhost:5000/api/clients/admin";
+        ? `https://surgical-secure.onrender.com/api/clients/admin/${editingClient.id}`
+        : "https://surgical-secure.onrender.com/api/clients/admin";
 
       const method = editingClient
         ? "PUT"
@@ -315,7 +315,7 @@ function AdminClients() {
       setMessage("");
 
       const response = await fetch(
-        `http://localhost:5000/api/clients/admin/${client.id}`,
+        `https://surgical-secure.onrender.com/api/clients/admin/${client.id}`,
         {
           method: "DELETE",
         }
@@ -516,7 +516,7 @@ function AdminClients() {
                         src={
                           client.logo_url?.startsWith("http")
                             ? client.logo_url
-                            : `http://localhost:5000${client.logo_url}`
+                            : `https://surgical-secure.onrender.com${client.logo_url}`
                         }
                         alt={client.name}
                         className="max-h-full max-w-full object-contain"
@@ -746,7 +746,7 @@ function AdminClients() {
                                   ? formData.logo_url
                                   : formData.logo_url.startsWith("http")
                                   ? formData.logo_url
-                                  : `http://localhost:5000${formData.logo_url}`
+                                  : `https://surgical-secure.onrender.com${formData.logo_url}`
                               }
                               alt="Client logo preview"
                               className="max-h-full max-w-full object-contain"

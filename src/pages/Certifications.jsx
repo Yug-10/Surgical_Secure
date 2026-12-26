@@ -8,7 +8,7 @@ function Certifications() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/certifications")
+    fetch("https://surgical-secure.onrender.com/api/certifications")
       .then(async (res) => { const data = await res.json(); if (!res.ok) throw new Error(data.message || "Failed to fetch certifications"); return data; })
       .then((data) => setCertifications(data.certifications || []))
       .catch((err) => { console.error("Public certifications error:", err); setError(err.message || "Failed to load certifications."); })

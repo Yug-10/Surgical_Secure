@@ -28,7 +28,7 @@ function RequestQuote() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/inquiries",
+        "https://surgical-secure.onrender.com/api/inquiries",
         {
           method: "POST",
           headers: {

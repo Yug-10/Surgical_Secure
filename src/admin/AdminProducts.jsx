@@ -11,7 +11,7 @@ import {
   Upload,
 } from "lucide-react";
 
-const SERVER_URL = "http://localhost:5000";
+const SERVER_URL = "https://surgical-secure.onrender.com";
 const API_URL = `${SERVER_URL}/api/admin/products`;
 
 function AdminProducts() {

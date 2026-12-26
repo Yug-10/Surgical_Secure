@@ -15,7 +15,7 @@ function ProductsAdmin() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/products"
+        "https://surgical-secure.onrender.com/api/admin/products"
       );
 
       const data = await response.json();
@@ -81,7 +81,7 @@ function ProductsAdmin() {
       const token = localStorage.getItem("adminToken");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/products/${product.id}`,
+        `https://surgical-secure.onrender.com/api/admin/products/${product.id}`,
         {
           method: "DELETE",
           headers: {
@@ -404,8 +404,8 @@ function ProductForm({
         localStorage.getItem("adminToken");
 
       const url = isEditing
-        ? `http://localhost:5000/api/admin/products/${product.id}`
-        : "http://localhost:5000/api/admin/products";
+        ? `https://surgical-secure.onrender.com/api/admin/products/${product.id}`
+        : "https://surgical-secure.onrender.com/api/admin/products";
 
       const method = isEditing ? "PUT" : "POST";
 

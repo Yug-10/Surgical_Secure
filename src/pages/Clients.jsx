@@ -8,7 +8,7 @@ function Clients() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/clients")
+    fetch("https://surgical-secure.onrender.com/api/clients")
       .then(async (res) => {
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Failed to fetch clients");

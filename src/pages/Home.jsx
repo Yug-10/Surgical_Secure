@@ -122,7 +122,7 @@ export default function Home() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/products")
+    fetch("https://surgical-secure.onrender.com/api/products")
       .then((res) => res.json())
       .then((data) => {
         setProducts(data.products || []);
@@ -137,7 +137,7 @@ export default function Home() {
   useEffect(() => {
     const fetchHomeClients = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/clients");
+        const response = await fetch("https://surgical-secure.onrender.com/api/clients");
 
         const data = await response.json();
 

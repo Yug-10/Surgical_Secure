@@ -11,8 +11,8 @@ import {
   Clock,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/certifications";
-const SERVER_URL = "http://localhost:5000";
+const API_URL = "https://surgical-secure.onrender.com/api/certifications";
+const SERVER_URL = "https://surgical-secure.onrender.com";
 
 const emptyForm = {
   name: "",

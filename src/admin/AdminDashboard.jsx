@@ -21,8 +21,8 @@ function AdminDashboard() {
       try {
         const [productsResponse, inquiriesResponse] =
           await Promise.all([
-            fetch("http://localhost:5000/api/products"),
-            fetch("http://localhost:5000/api/inquiries"),
+            fetch("https://surgical-secure.onrender.com/api/products"),
+            fetch("https://surgical-secure.onrender.com/api/inquiries"),
           ]);
 
         const productsData = await productsResponse.json();

@@ -13,7 +13,7 @@ function ProductDetails() {
       try {
         setLoading(true);
         setError("");
-        const response = await fetch(`http://localhost:5000/api/products/${encodeURIComponent(slug)}`);
+        const response = await fetch(`https://surgical-secure.onrender.com/api/products/${encodeURIComponent(slug)}`);
         const data = await response.json();
         if (!response.ok) throw new Error(data.message || "Product not found");
         setProduct(data.product);

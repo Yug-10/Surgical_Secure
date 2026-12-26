@@ -1,4 +1,4 @@
-const SERVER_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/$/, "");
+const SERVER_URL = (import.meta.env.VITE_API_URL || "https://surgical-secure.onrender.com").replace(/\/$/, "");
 
 export function getImageUrl(value) {
   if (!value) return "";

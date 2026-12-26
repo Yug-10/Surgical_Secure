@@ -13,7 +13,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/inquiries";
+const API_URL = "https://surgical-secure.onrender.com/api/inquiries";
 
 const STATUS_OPTIONS = [
   "new",
