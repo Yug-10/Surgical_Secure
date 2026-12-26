@@ -262,26 +262,25 @@ app.use((error, req, res, next) => {
 
 
 
-let testCount = 0;
+const socket = net.createConnection({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || 4000),
+  timeout: 10000,
+});
 
-const dnsTest = setInterval(() => {
-  testCount++;
+socket.on("connect", () => {
+  console.log("TiDB TCP TEST: SUCCESS");
+  socket.destroy();
+});
 
-  dns.lookup(
-    "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
-    (err, address) => {
-      console.log(
-        `TiDB DNS TEST ${testCount}:`,
-        err ? err.code : address
-      );
+socket.on("timeout", () => {
+  console.log("TiDB TCP TEST: TIMEOUT");
+  socket.destroy();
+});
 
-      if (testCount >= 5) {
-        clearInterval(dnsTest);
-      }
-    }
-  );
-}, 3000);
-
+socket.on("error", (err) => {
+  console.log("TiDB TCP TEST ERROR:", err.code, err.message);
+});
 
 
 // dns.lookup(
