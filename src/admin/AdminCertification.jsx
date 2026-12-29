@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 const API_URL = "https://surgical-secure.onrender.com/api/certifications";
-const SERVER_URL = "https://surgical-secure.onrender.com";
+// const SERVER_URL = "https://surgical-secure.onrender.com";
 
 const emptyForm = {
   name: "",
@@ -807,7 +807,8 @@ function AdminCertifications() {
                           {certification.document_url ? (
 
                             <a
-                              href={`${SERVER_URL}${certification.document_url}`}
+                              // href={`${SERVER_URL}${certification.document_url}`}
+                              href={certification.document_url}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-100"
@@ -876,7 +877,8 @@ function AdminCertifications() {
                             {certification.document_url && (
 
                               <a
-                                href={`${SERVER_URL}${certification.document_url}`}
+                                // href={`${SERVER_URL}${certification.document_url}`}
+                                href={certification.document_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
@@ -1202,7 +1204,8 @@ function AdminCertifications() {
                       {form.document_url && (
 
                         <a
-                          href={`${SERVER_URL}${form.document_url}`}
+                          // href={`${SERVER_URL}${form.document_url}`}
+                          href={form.document_url}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-sm font-semibold text-blue-600 hover:text-blue-700"

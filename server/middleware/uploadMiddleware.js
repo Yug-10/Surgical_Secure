@@ -257,17 +257,26 @@ CERTIFICATION PDF UPLOAD
 ====================================================
 */
 
+// const uploadCertificationPdf = multer({
+
+//   storage: certificationStorage,
+
+//   fileFilter: certificationFileFilter,
+
+//   limits: {
+//     fileSize: 10 * 1024 * 1024,
+//   },
+
+// });
+
 const uploadCertificationPdf = multer({
-
-  storage: certificationStorage,
-
+  storage: multer.memoryStorage(),
   fileFilter: certificationFileFilter,
-
   limits: {
-    fileSize: 10 * 1024 * 1024,
+    fileSize: 10 * 1024 * 1024, // 10 MB
   },
-
 });
+
 
 
 /*

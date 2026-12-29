@@ -1,5 +1,7 @@
 import express from "express";
 import pool from "../config/db.js";
+import { randomUUID } from "node:crypto";
+import supabase from "../config/supabase.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import {
   uploadCertificationPdf,
@@ -126,48 +128,133 @@ router.get("/admin/all", async (req, res) => {
 UPLOAD CERTIFICATION PDF
 POST /api/admin/certifications/upload-pdf
 ====================================================
+
+
+
+
 */
+
+// =====================================================
+// UPLOAD CERTIFICATION PDF TO SUPABASE STORAGE
+// =====================================================
 
 router.post(
   "/upload-pdf",
   authMiddleware,
   uploadCertificationPdf.single("pdf"),
-  (req, res) => {
+  async (req, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({
           success: false,
-          message: "No PDF certificate uploaded",
+          message: "Please select a PDF file.",
         });
       }
 
-      const pdfUrl =
-        `/uploads/certifications/${req.file.filename}`;
+      // Verify the actual PDF file signature.
+      const fileSignature = req.file.buffer
+        .subarray(0, 5)
+        .toString("ascii");
 
-      console.log(
-        "Certification PDF uploaded:",
-        pdfUrl
-      );
+      if (fileSignature !== "%PDF-") {
+        return res.status(400).json({
+          success: false,
+          message: "The uploaded file is not a valid PDF.",
+        });
+      }
 
-      res.status(201).json({
+      const bucket = process.env.SUPABASE_BUCKET || "certifications";
+
+      // Create a unique filename to avoid overwriting existing files.
+      const originalName = (req.file.originalname || "certificate.pdf")
+        .split(/[\\/]/)
+        .pop()
+        .replace(/[^a-zA-Z0-9._-]/g, "_");
+
+      const filePath = `${Date.now()}-${randomUUID()}-${originalName}`;
+
+      // Upload the PDF to Supabase Storage.
+      const { data, error } = await supabase.storage
+        .from(bucket)
+        .upload(filePath, req.file.buffer, {
+          contentType: "application/pdf",
+          cacheControl: "3600",
+          upsert: false,
+        });
+
+      if (error) {
+        console.error("Supabase upload error:", error);
+
+        return res.status(500).json({
+          success: false,
+          message: "Failed to upload PDF to Supabase Storage.",
+        });
+      }
+
+      // Generate permanent public URL.
+      const { data: publicUrlData } = supabase.storage
+        .from(bucket)
+        .getPublicUrl(data.path);
+
+      const pdfUrl = publicUrlData.publicUrl;
+
+      console.log("Certification PDF uploaded to Supabase:", pdfUrl);
+
+      return res.status(201).json({
         success: true,
-        message: "Certificate PDF uploaded successfully",
+        message: "Certificate PDF uploaded successfully.",
         pdf_url: pdfUrl,
       });
-
     } catch (error) {
-      console.error(
-        "Certificate PDF upload error:",
-        error
-      );
+      console.error("Certification PDF upload error:", error);
 
-      res.status(500).json({
+      return res.status(500).json({
         success: false,
-        message: "Failed to upload certificate PDF",
+        message: error.message || "Failed to upload certificate PDF.",
       });
     }
   }
 );
+// router.post(
+//   "/upload-pdf",
+//   authMiddleware,
+//   uploadCertificationPdf.single("pdf"),
+//   (req, res) => {
+//     try {
+//       if (!req.file) {
+//         return res.status(400).json({
+//           success: false,
+//           message: "No PDF certificate uploaded",
+//         });
+//       }
+
+//       const pdfUrl =
+//         `/uploads/certifications/${req.file.filename}`;
+
+//       console.log(
+//         "Certification PDF uploaded:",
+//         pdfUrl
+//       );
+
+//       res.status(201).json({
+//         success: true,
+//         message: "Certificate PDF uploaded successfully",
+//         pdf_url: pdfUrl,
+//       });
+
+//     } catch (error) {
+//       console.error(
+//         "Certificate PDF upload error:",
+//         error
+//       );
+
+//       res.status(500).json({
+//         success: false,
+//         message: "Failed to upload certificate PDF",
+//       });
+//     }
+//   }
+// );
 /*
 |--------------------------------------------------------------------------
 | ADMIN - ADD CERTIFICATION
