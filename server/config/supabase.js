@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-//name change
+//name change1
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
