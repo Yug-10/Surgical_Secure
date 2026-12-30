@@ -137,7 +137,6 @@ POST /api/admin/certifications/upload-pdf
 // =====================================================
 // UPLOAD CERTIFICATION PDF TO SUPABASE STORAGE
 // =====================================================
-
 router.post(
   "/upload-pdf",
   authMiddleware,
@@ -151,21 +150,20 @@ router.post(
         });
       }
 
-      // Verify the actual PDF file signature.
-      const fileSignature = req.file.buffer
+      // Verify that the uploaded file is actually a PDF
+      const signature = req.file.buffer
         .subarray(0, 5)
         .toString("ascii");
 
-      if (fileSignature !== "%PDF-") {
+      if (signature !== "%PDF-") {
         return res.status(400).json({
           success: false,
-          message: "The uploaded file is not a valid PDF.",
+          message: "Invalid PDF file.",
         });
       }
 
       const bucket = process.env.SUPABASE_BUCKET || "certifications";
 
-      // Create a unique filename to avoid overwriting existing files.
       const originalName = (req.file.originalname || "certificate.pdf")
         .split(/[\\/]/)
         .pop()
@@ -173,7 +171,7 @@ router.post(
 
       const filePath = `${Date.now()}-${randomUUID()}-${originalName}`;
 
-      // Upload the PDF to Supabase Storage.
+      // Upload PDF to Supabase
       const { data, error } = await supabase.storage
         .from(bucket)
         .upload(filePath, req.file.buffer, {
@@ -187,30 +185,31 @@ router.post(
 
         return res.status(500).json({
           success: false,
-          message: "Failed to upload PDF to Supabase Storage.",
+          message: error.message,
         });
       }
 
-      // Generate permanent public URL.
-      const { data: publicUrlData } = supabase.storage
+      // Generate public URL
+      const { data: publicData } = supabase.storage
         .from(bucket)
         .getPublicUrl(data.path);
 
-      const pdfUrl = publicUrlData.publicUrl;
+      const pdfUrl = publicData.publicUrl;
 
-      console.log("Certification PDF uploaded to Supabase:", pdfUrl);
+      console.log("SUPABASE PDF URL:", pdfUrl);
 
       return res.status(201).json({
         success: true,
-        message: "Certificate PDF uploaded successfully.",
+        message: "Certificate uploaded successfully.",
         pdf_url: pdfUrl,
       });
+
     } catch (error) {
-      console.error("Certification PDF upload error:", error);
+      console.error("Certificate upload error:", error);
 
       return res.status(500).json({
         success: false,
-        message: error.message || "Failed to upload certificate PDF.",
+        message: error.message || "PDF upload failed.",
       });
     }
   }
