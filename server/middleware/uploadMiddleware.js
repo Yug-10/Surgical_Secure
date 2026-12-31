@@ -122,7 +122,7 @@ const productStorage = multer.diskStorage({
 
 const uploadProductImage = multer({
 
-  storage: productStorage,
+  storage: multer.memoryStorage(),
 
   fileFilter: imageFileFilter,
 

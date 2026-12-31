@@ -2,6 +2,9 @@ import express from "express";
 import pool from "../config/db.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import uploadProductImage from "../middleware/uploadMiddleware.js";
+import { randomUUID } from "node:crypto";
+import supabase from "../config/supabase.js";
+import path from "node:path";
 
 const router = express.Router();
 
@@ -44,7 +47,6 @@ Form-data:
 image = selected image file
 ====================================================
 */
-
 router.post(
   "/upload-image",
   authMiddleware,
@@ -58,10 +60,40 @@ router.post(
         });
       }
 
-      const imageUrl =
-        `/uploads/products/${req.file.filename}`;
+      const bucket = "Products";
 
-      res.status(201).json({
+      const extension = path.extname(
+        req.file.originalname
+      ).toLowerCase();
+
+      const fileName = `product-${Date.now()}-${randomUUID()}${extension}`;
+
+      const { data, error } = await supabase.storage
+        .from(bucket)
+        .upload(fileName, req.file.buffer, {
+          contentType: req.file.mimetype,
+          cacheControl: "3600",
+          upsert: false,
+        });
+
+      if (error) {
+        console.error("Supabase product upload error:", error);
+
+        return res.status(500).json({
+          success: false,
+          message: error.message,
+        });
+      }
+
+      const { data: publicData } = supabase.storage
+        .from(bucket)
+        .getPublicUrl(data.path);
+
+      const imageUrl = publicData.publicUrl;
+
+      console.log("PRODUCT IMAGE SUPABASE URL:", imageUrl);
+
+      return res.status(201).json({
         success: true,
         message: "Product image uploaded successfully.",
         image_url: imageUrl,
@@ -70,13 +102,45 @@ router.post(
     } catch (error) {
       console.error("Product image upload error:", error);
 
-      res.status(500).json({
+      return res.status(500).json({
         success: false,
-        message: "Failed to upload product image.",
+        message: error.message || "Failed to upload product image.",
       });
     }
   }
 );
+// router.post(
+//   "/upload-image",
+//   authMiddleware,
+//   uploadProductImage.single("image"),
+//   async (req, res) => {
+//     try {
+//       if (!req.file) {
+//         return res.status(400).json({
+//           success: false,
+//           message: "Please select an image.",
+//         });
+//       }
+
+//       const imageUrl =
+//         `/uploads/products/${req.file.filename}`;
+
+//       res.status(201).json({
+//         success: true,
+//         message: "Product image uploaded successfully.",
+//         image_url: imageUrl,
+//       });
+
+//     } catch (error) {
+//       console.error("Product image upload error:", error);
+
+//       res.status(500).json({
+//         success: false,
+//         message: "Failed to upload product image.",
+//       });
+//     }
+//   }
+// );
 
 
 /*
