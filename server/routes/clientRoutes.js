@@ -2,6 +2,9 @@ import express from "express";
 import pool from "../config/db.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import { uploadClientLogo } from "../middleware/uploadMiddleware.js";
+import path from "path";
+import { randomUUID } from "node:crypto";
+import supabase from "../config/supabase.js";
 
 const router = express.Router();
 
@@ -175,40 +178,73 @@ UPLOAD CLIENT LOGO
 POST /api/admin/clients/upload-logo
 ====================================================
 */
+/*
+====================================================
+UPLOAD CLIENT LOGO - SUPABASE
+POST /api/clients/upload-logo
+====================================================
+*/
 
 router.post(
   "/upload-logo",
   authMiddleware,
   uploadClientLogo.single("logo"),
-  (req, res) => {
+  async (req, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({
           success: false,
-          message: "No logo uploaded",
+          message: "Please select a client logo.",
         });
       }
 
-      const logoUrl =
-        `/uploads/clients/${req.file.filename}`;
+      const bucket = "Clients";
 
-      console.log("Client logo uploaded:", logoUrl);
+      const extension = path
+        .extname(req.file.originalname)
+        .toLowerCase();
 
-      res.status(201).json({
+      const fileName =
+        `client-${Date.now()}-${randomUUID()}${extension}`;
+
+      const { data, error } = await supabase.storage
+        .from(bucket)
+        .upload(fileName, req.file.buffer, {
+          contentType: req.file.mimetype,
+          cacheControl: "3600",
+          upsert: false,
+        });
+
+      if (error) {
+        console.error("Supabase client logo upload error:", error);
+
+        return res.status(500).json({
+          success: false,
+          message: error.message,
+        });
+      }
+
+      const { data: publicData } = supabase.storage
+        .from(bucket)
+        .getPublicUrl(data.path);
+
+      const logoUrl = publicData.publicUrl;
+
+      console.log("CLIENT LOGO SUPABASE URL:", logoUrl);
+
+      return res.status(201).json({
         success: true,
-        message: "Client logo uploaded successfully",
+        message: "Client logo uploaded successfully.",
         logo_url: logoUrl,
       });
 
     } catch (error) {
-      console.error(
-        "Client logo upload error:",
-        error
-      );
+      console.error("Client logo upload error:", error);
 
-      res.status(500).json({
+      return res.status(500).json({
         success: false,
-        message: "Failed to upload client logo",
+        message:
+          error.message || "Failed to upload client logo.",
       });
     }
   }

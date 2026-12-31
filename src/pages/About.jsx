@@ -452,51 +452,6 @@ function About() {
         </div>
 
       </section>
-
-
-      {/* =====================================================
-          MISSION
-      ===================================================== */}
-
-      <section className="relative overflow-hidden bg-slate-50 py-24 lg:py-28">
-
-        <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
-
-        <div className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
-
-        <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
-
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-950">
-            <Award size={27} />
-          </div>
-
-          <p className="mt-7 text-sm font-semibold uppercase tracking-[0.25em] text-blue-400">
-            Our Mission
-          </p>
-
-          <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
-            Delivering dependable products for healthcare needs
-          </h2>
-
-          <p className="mt-6 text-lg leading-8 text-slate-90">
-            We aim to build long-term relationships with healthcare
-            organizations, distributors, and customers through
-            dependable products, responsive communication, and
-            consistent service.
-          </p>
-
-          <a
-            href="/contact"
-            className="mt-9 inline-flex items-center rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500"
-          >
-            Work With Us
-            <ArrowRight size={17} className="ml-2" />
-          </a>
-
-        </div>
-
-      </section>
-
     </main>
   );
 }

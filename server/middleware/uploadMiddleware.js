@@ -167,7 +167,7 @@ const clientStorage = multer.diskStorage({
 
 const uploadClientLogo = multer({
 
-  storage: clientStorage,
+  storage: multer.memoryStorage(),
 
   fileFilter: imageFileFilter,
 
