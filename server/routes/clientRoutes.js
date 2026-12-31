@@ -198,7 +198,7 @@ router.post(
         });
       }
 
-      const bucket = "Clients";
+      const bucket = "Logos";
 
       const extension = path
         .extname(req.file.originalname)
